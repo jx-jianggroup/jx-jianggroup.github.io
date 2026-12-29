@@ -7,6 +7,19 @@ $('discover').onclick=()=>{
 // Scrolling the photo strip is native. Only the two arrows and keyboard
 // controls request a particular frame, so vertical page gestures pass through.
 const strip=$('photos');
+// Native lazy loading can fetch the entire carousel several screens early.
+const nearPhoto=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    for(const img of target.querySelectorAll('img[data-src]')){
+      img.loading='eager';
+      img.src=img.dataset.src;
+    }
+    nearPhoto.unobserve(target);
+  }
+},{rootMargin:'460px 0px'});
+nearPhoto.observe(strip);
+nearPhoto.observe(document.querySelector('.campus'));
 let currentPhoto=0;
 function setPhoto(n){
   const count=strip.children.length;
@@ -43,14 +56,21 @@ function updatePores(){
   $('kind').textContent=presets[kind].querySelector('span').textContent;
   diameter.setAttribute('aria-valuetext',size+' nm · '+$('kind').textContent);
   presets.forEach((button,j)=>button.setAttribute('aria-pressed',String(kind===j)));
-  drawPores(t,size);
+  if(poresReady)drawPores(t,size);
 }
 for(const button of presets)button.onclick=()=>{
   diameter.value=stops.find(([,size])=>size===Number(button.dataset.size))[0];
   updatePores();
 };
 diameter.oninput=updatePores;
-new ResizeObserver(updatePores).observe(pores);
+let poresReady=false;
+const nearPores=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return;
+  nearPores.disconnect();
+  poresReady=true;
+  new ResizeObserver(updatePores).observe(pores);
+},{rootMargin:'320px 0px'});
+nearPores.observe(pores);
 
 function drawPores(t,size){
   const w=pores.clientWidth,h=pores.clientHeight;
@@ -107,7 +127,7 @@ onLanguage(()=>{
   }
   updatePores();
 });
-window.addEventListener('pageshow',updatePores);
+window.addEventListener('pageshow',e=>{if(e.persisted)updatePores()});
 
 // Respond to interest in an illustration, never to the page scroll position.
 for(const canvas of document.querySelectorAll('.area .scene')){
@@ -167,7 +187,7 @@ function homeMotion(){
     observer.disconnect();
     for(const el of cues.keys()){
       el.classList.toggle('cue',!reduced.matches);
-      el.classList.toggle('waiting',!reduced.matches);
+      el.classList.toggle('waiting',!reduced.matches&&!el.closest('.front'));
       if(!reduced.matches)observer.observe(el);
     }
     if(!nativeTimeline){

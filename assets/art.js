@@ -86,7 +86,7 @@ function illustration(c,type,t){
 function crystal(canvas){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h)return;
-  fit(canvas,w,h);
+  fit(canvas,w,h,Math.min(2,Math.sqrt(1450000/(w*h))));
   const g=canvas.getContext('2d');
   g.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
   g.clearRect(0,0,w,h);
@@ -168,4 +168,12 @@ const artObserver=new ResizeObserver(changes=>{
     else crystal(target);
   }
 });
-for(const item of document.querySelectorAll('.crystal,.scene'))artObserver.observe(item);
+// Observe dimensions only once a decoration approaches the viewport.
+const nearArt=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    nearArt.unobserve(target);
+    artObserver.observe(target);
+  }
+},{rootMargin:'0px 0px -12px'});
+for(const item of document.querySelectorAll('.crystal,.scene'))nearArt.observe(item);
