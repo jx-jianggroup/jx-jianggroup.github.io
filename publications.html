@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/site.css?v=19">
 <script defer src="assets/site.js"></script>
 <script defer src="assets/art.js"></script>
-<script defer src="assets/papers.js?v=18"></script>
+<script defer src="assets/papers.js?v=26"></script>
 </head>
 <body class="publications">
 <header>
@@ -36,9 +36,9 @@
 <div class="banner"><canvas class="crystal" aria-hidden="true"></canvas><div class="wrap">
 <h1 data-en="Publications">论文成果</h1></div></div>
 <section class="wrap section" id="publications">
-<div class="line"><h2 data-en="Publication index · 2022–2026">论文目录 · 2022–2026</h2>
+<div class="line"><h2 data-en="Publication index · 2005–2026">论文目录 · 2005–2026</h2>
 <span id="count" role="status"></span></div>
-<p class="scope" data-en="Selected publications by Jia-Xing Jiang, Xunliang Hu and Wenyan Ma, including work at previous institutions. Joint papers appear once.">收录蒋加兴、胡勋亮、马雯燕署名的部分论文，含此前在其他单位发表的成果。合著论文仅列一次。</p>
+<p class="scope" data-en="Publications by Jia-Xing Jiang, Xunliang Hu and Wenyan Ma, including work at previous institutions. Joint papers appear once. Search [124] to look up an entry by its number in Jiang’s list.">收录蒋加兴、胡勋亮、马雯燕署名的部分论文，含此前在其他单位发表的成果。合著论文仅列一次。输入 [124] 等编号可按蒋老师清单检索。</p>
 <div class="filters">
 <input type="search" id="query" placeholder="搜索论文题目、作者、期刊或 DOI" aria-label="搜索论文 / Search publications">
 <select id="author" aria-label="教师 / Author">
@@ -51,6 +51,7 @@
 <select id="topic" aria-label="研究方向 / Topic"><option value="" data-en="All topics">全部方向</option><option value="h" data-en="Hydrogen">光催化制氢</option><option value="p" data-en="Hydrogen peroxide">过氧化氢</option><option value="b" data-en="Energy storage">电化学储能</option><option value="f" data-en="Porous frameworks">多孔框架</option><option value="o" data-en="Other research">其他研究</option></select>
 <button id="clear" data-en="Clear">重置</button>
 </div>
+<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--a)"><input id="jiangList" type="checkbox" style="accent-color:var(--a)"><span data-en="Only entries in Jiang’s 2026 publication list (124)">仅看蒋老师 2026 版清单（124 条）</span></label>
 <div id="papers"></div>
 <p id="empty" hidden data-en="No matches. Try a different keyword or clear the filters.">没有匹配的论文，请更换关键词或重置筛选条件。</p>
 <button id="more"></button>
